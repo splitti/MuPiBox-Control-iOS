@@ -14,6 +14,14 @@ public enum CompanionLinks {
               var components = URLComponents(url: base, resolvingAgainstBaseURL: false),
               components.user == nil, components.password == nil,
               components.host != nil, components.query == nil, components.fragment == nil else { return nil }
+        // A browser may treat leading-zero IPv4 octets as octal.
+        if !endpoint.host.contains(":") {
+            let parts = endpoint.host.split(separator: ".", omittingEmptySubsequences: false)
+            guard parts.count == 4, parts.allSatisfy({ part in
+                guard let n = Int(part), (0...255).contains(n) else { return false }
+                return String(n) == String(part)
+            }) else { return nil }
+        }
         components.path = "/app/"
         return components.url
     }
