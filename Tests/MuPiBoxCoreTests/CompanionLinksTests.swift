@@ -9,6 +9,7 @@ final class CompanionLinksTests: XCTestCase {
         XCTAssertNil(CompanionLinks.local(BoxEndpoint(name: "Box", host: "user@localhost")))
         XCTAssertNil(CompanionLinks.local(BoxEndpoint(name: "Box", host: "localhost/path")))
         XCTAssertNil(CompanionLinks.local(BoxEndpoint(name: "Box", host: "8.8.8.8")))
+        XCTAssertNil(CompanionLinks.local(BoxEndpoint(name: "Box", host: "0172.16.0.1")))
         XCTAssertEqual(CompanionLinks.hosted.absoluteString, "https://app.mupibox.de/")
     }
 }
