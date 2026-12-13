@@ -27,6 +27,7 @@ struct DashboardView: View {
                             nowPlayingCard
                             transportCard
                             ttsCard
+                            companionCard
                         }
                         .padding(DesignTokens.pagePadding)
                     }
@@ -61,6 +62,21 @@ struct DashboardView: View {
                 Text(model.errorMessage ?? "Unbekannter Fehler")
             }
         }
+    }
+
+    private var companionCard: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            Text("Elternsteuerung").font(.headline)
+            Text("Profile, Zeitlimits, Ruhezeiten, Bildschirmfoto und freigegebene Befehle in der gekoppelten MuPiBox-Web-App.")
+            Link("Eltern-App öffnen", destination: CompanionLinks.hosted)
+            if let box = model.selectedBox, let url = CompanionLinks.local(box) {
+                Link("Eltern-App im lokalen WLAN", destination: url)
+            }
+            Text("Die Anmeldung erfolgt separat im Browser per Kopplungscode. Es werden keine Zugangsdaten übergeben.")
+                .font(.caption).foregroundStyle(.secondary)
+        }
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .cardStyle()
     }
 
     private var connectionHeader: some View {
